@@ -1,4 +1,7 @@
 ---
+import { Image } from "astro:assets";
+import logoImage from "../assets/images/logo/logo.png";
+
 interface Props {
   class?: string;
 }
@@ -6,9 +9,12 @@ interface Props {
 const { class: className = "" } = Astro.props;
 ---
 
-<a href="#top" class={`inline-flex items-baseline gap-1.5 leading-none ${className}`}>
-  <span class="font-marker text-primary text-2xl md:text-3xl [-webkit-text-stroke:0.5px_var(--color-secondary)]"
-    >SNEAKER</span
-  >
-  <span class="font-display text-secondary text-2xl md:text-3xl">SPA</span>
+<a href="#top" class={`inline-flex items-center ${className}`}>
+  <Image
+    src={logoImage}
+    alt="Sneaker Spa"
+    class="h-9 md:h-11 w-auto"
+    widths={[180, 260, 360]}
+    sizes="260px"
+  />
 </a>

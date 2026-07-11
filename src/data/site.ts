@@ -3,6 +3,7 @@ export const siteInfo = {
   tagline: "Higienização, restauração e cuidado especializado para o seu tênis",
   whatsappNumber: "5511912824057",
   whatsappDisplay: "(11) 91282-4057",
+  email: "sneakerspaoficial@gmail.com",
   instagram: {
     handle: "@sneakerspaoficial",
     url: "https://www.instagram.com/sneakerspaoficial",
@@ -34,7 +35,5 @@ export const siteInfo = {
 export const ctaMessages = {
   header: "Olá! Vim pelo site da Sneaker Spa e quero agendar um serviço.",
   hero: "Olá! Vim pelo site e quero saber mais sobre a limpeza de tênis.",
-  gallery: "Olá! Vi o antes/depois no site e quero um resultado assim no meu tênis.",
-  contact: "Olá! Gostaria de tirar uma dúvida sobre horários ou localização.",
-  footer: "Olá! Vim pelo site da Sneaker Spa e quero agendar um serviço.",
+  contact: "Olá! Gostaria de tirar uma dúvida sobre a Sneaker Spa.",
 } as const;

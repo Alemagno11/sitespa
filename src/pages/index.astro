@@ -1,106 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Container from "../components/layout/Container.astro";
 import Hero from "../components/Hero.astro";
-import DifferentiatorCard from "../components/DifferentiatorCard.astro";
-import ProcessSteps from "../components/ProcessSteps.astro";
-import PricingCategory from "../components/PricingCategory.astro";
-import GalleryGrid from "../components/GalleryGrid.astro";
-import TestimonialsComingSoon from "../components/TestimonialsComingSoon.astro";
-import ContactMap from "../components/ContactMap.astro";
-import { serviceCategories } from "../data/services";
-
-const differentiators = [
-  {
-    icon: "sparkles" as const,
-    title: "Produtos e processo especializados",
-    description: "Tratamento específico por material — couro, camurça, tecido e solados.",
-  },
-  {
-    icon: "clock" as const,
-    title: "Modo Express",
-    description: "Entrega em até 2 dias úteis para quem não pode esperar.",
-  },
-  {
-    icon: "star" as const,
-    title: "Atendimento a peças de grife",
-    description: "Cuidado extra para tênis de edição limitada e alto valor.",
-  },
-  {
-    icon: "chat" as const,
-    title: "Tudo pelo WhatsApp",
-    description: "Agende, tire dúvidas e acompanhe seu pedido sem complicação.",
-  },
-];
+import ServicesSection from "../components/ServicesSection.astro";
+import ContactSection from "../components/ContactSection.astro";
 ---
 
 <BaseLayout
   title="Sneaker Spa — Higienização e restauração de tênis em Mogi das Cruzes"
-  description="Higienização, restauração e impermeabilização de tênis em Mogi das Cruzes/SP. Agende pelo WhatsApp e receba seu tênis como novo."
+  description="Higienização, restauração e desodorização de tênis em Mogi das Cruzes/SP. Agende pelo WhatsApp e receba seu tênis como novo."
 >
   <Hero />
-
-  <section aria-label="Diferenciais" class="py-16 md:py-20">
-    <Container>
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {differentiators.map((d) => <DifferentiatorCard {...d} />)}
-      </div>
-    </Container>
-  </section>
-
-  <section id="como-funciona" class="py-16 md:py-20 bg-muted/50">
-    <Container>
-      <div class="max-w-2xl mb-10">
-        <p class="font-marker text-primary/80 uppercase text-sm tracking-wide">Simples assim</p>
-        <h2 class="font-display text-3xl md:text-4xl text-secondary mt-1">Como funciona</h2>
-      </div>
-      <ProcessSteps />
-    </Container>
-  </section>
-
-  <section id="servicos" class="py-16 md:py-20">
-    <Container class="space-y-12">
-      <div class="max-w-2xl">
-        <p class="font-marker text-primary/80 uppercase text-sm tracking-wide">Serviços e preços</p>
-        <h2 class="font-display text-3xl md:text-4xl text-secondary mt-1">Escolha o cuidado ideal para o seu tênis</h2>
-        <p class="text-muted-foreground mt-2">
-          Preços de tabela — o valor final pode variar conforme o estado e o material do tênis.
-        </p>
-      </div>
-      {serviceCategories.map((category) => <PricingCategory category={category} />)}
-    </Container>
-  </section>
-
-  <section id="vitrine" class="py-16 md:py-20 bg-muted/50">
-    <Container>
-      <div class="max-w-2xl mb-10">
-        <p class="font-marker text-primary/80 uppercase text-sm tracking-wide">Vitrine</p>
-        <h2 class="font-display text-3xl md:text-4xl text-secondary mt-1">Estilos que a gente cuida</h2>
-        <p class="text-muted-foreground mt-2">
-          Imagens ilustrativas por enquanto — em breve, fotos reais dos trabalhos feitos na loja.
-        </p>
-      </div>
-      <GalleryGrid />
-    </Container>
-  </section>
-
-  <section aria-label="Depoimentos" class="py-16 md:py-20">
-    <Container>
-      <div class="max-w-2xl mb-10">
-        <p class="font-marker text-primary/80 uppercase text-sm tracking-wide">Depoimentos</p>
-        <h2 class="font-display text-3xl md:text-4xl text-secondary mt-1">O que dizem sobre a gente</h2>
-      </div>
-      <TestimonialsComingSoon />
-    </Container>
-  </section>
-
-  <section id="contato" class="py-16 md:py-20 bg-muted/50">
-    <Container>
-      <div class="max-w-2xl mb-10">
-        <p class="font-marker text-primary/80 uppercase text-sm tracking-wide">Contato</p>
-        <h2 class="font-display text-3xl md:text-4xl text-secondary mt-1">Venha nos visitar ou chame no WhatsApp</h2>
-      </div>
-      <ContactMap />
-    </Container>
-  </section>
+  <ServicesSection />
+  <ContactSection />
 </BaseLayout>

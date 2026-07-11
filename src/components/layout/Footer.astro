@@ -1,67 +1,17 @@
 ---
 import Container from "./Container.astro";
-import Logo from "../Logo.astro";
-import CTAButton from "../CTAButton.astro";
-import { siteInfo, ctaMessages } from "../../data/site";
 
 const year = new Date().getFullYear();
-
-const navLinks = [
-  { href: "#servicos", label: "Serviços" },
-  { href: "#vitrine", label: "Vitrine" },
-  { href: "#como-funciona", label: "Como funciona" },
-  { href: "#contato", label: "Contato" },
-];
 ---
 
-<footer class="bg-secondary text-secondary-foreground">
-  <Container class="py-12 grid gap-10 md:grid-cols-3">
-    <div class="space-y-3">
-      <Logo />
-      <p class="text-sm text-secondary-foreground/80 max-w-xs">
-        {siteInfo.tagline}
-      </p>
-      <div class="flex items-center gap-4 pt-1">
-        <a href={siteInfo.instagram.url} target="_blank" rel="noopener noreferrer" class="text-sm underline underline-offset-4 hover:text-primary">
-          Instagram
-        </a>
-        <a href={siteInfo.facebook.url} target="_blank" rel="noopener noreferrer" class="text-sm underline underline-offset-4 hover:text-primary">
-          Facebook
-        </a>
-      </div>
-    </div>
-
-    <nav aria-label="Navegação do rodapé" class="space-y-2">
-      <p class="text-sm font-semibold text-primary">Navegação</p>
-      <ul class="space-y-1">
-        {
-          navLinks.map((link) => (
-            <li>
-              <a href={link.href} class="text-sm text-secondary-foreground/80 hover:text-primary">
-                {link.label}
-              </a>
-            </li>
-          ))
-        }
-        <li>
-          <a href="/politica-de-privacidade" class="text-sm text-secondary-foreground/80 hover:text-primary">
-            Política de privacidade
-          </a>
-        </li>
-      </ul>
-    </nav>
-
-    <div class="space-y-3">
-      <p class="text-sm font-semibold text-primary">Contato</p>
-      <p class="text-sm text-secondary-foreground/80">{siteInfo.address.full}</p>
-      <p class="text-sm text-secondary-foreground/80">{siteInfo.whatsappDisplay}</p>
-      <CTAButton message={ctaMessages.footer} label="Falar no WhatsApp" variant="primary" size="md" />
-    </div>
+<footer class="border-t border-border bg-background">
+  <Container class="py-10 flex flex-col items-center gap-2 text-center">
+    <p class="font-display text-2xl md:text-3xl text-foreground">The Sneaker Spa</p>
+    <p class="text-xs text-muted-foreground">
+      © {year} The Sneaker Spa. Todos os direitos reservados.
+    </p>
+    <a href="/politica-de-privacidade" class="text-xs text-muted-foreground hover:text-primary underline underline-offset-4">
+      Política de privacidade
+    </a>
   </Container>
-
-  <div class="border-t border-white/10">
-    <Container class="py-4 text-xs text-secondary-foreground/60 text-center">
-      © {year} {siteInfo.name}. Todos os direitos reservados.
-    </Container>
-  </div>
 </footer>

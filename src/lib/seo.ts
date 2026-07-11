@@ -23,7 +23,7 @@ export function buildLocalBusinessSchema(siteUrl: string, imageUrl?: string) {
       opens: h.value.split("–")[0],
       closes: h.value.split("–")[1],
     })),
-    priceRange: "R$24,90–R$189,90",
+    priceRange: "R$40,00–R$200,00",
     sameAs: [siteInfo.instagram.url, siteInfo.facebook.url],
     url: siteUrl,
   };
