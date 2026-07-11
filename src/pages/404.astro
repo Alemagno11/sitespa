@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Container from "../components/layout/Container.astro";
+import CTAButton from "../components/CTAButton.astro";
+import { ctaMessages } from "../data/site";
+---
+
+<BaseLayout title="Página não encontrada — Sneaker Spa" description="Página não encontrada.">
+  <Container class="py-24 text-center flex flex-col items-center gap-5">
+    <p class="font-display text-6xl text-primary">404</p>
+    <h1 class="text-2xl font-semibold text-foreground">Página não encontrada</h1>
+    <p class="text-muted-foreground max-w-md">
+      O link que você acessou não existe ou foi movido. Volte para a página inicial ou fale
+      com a gente pelo WhatsApp.
+    </p>
+    <div class="flex gap-3">
+      <a href="/" class="rounded-full border-2 border-secondary px-6 py-2.5 font-semibold text-secondary hover:bg-secondary hover:text-secondary-foreground transition-colors">
+        Voltar ao início
+      </a>
+      <CTAButton message={ctaMessages.header} label="Falar no WhatsApp" />
+    </div>
+  </Container>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Container from "../components/layout/Container.astro";
+import { siteInfo } from "../data/site";
+---
+
+<BaseLayout
+  title="Política de Privacidade — Sneaker Spa"
+  description="Política de privacidade da Sneaker Spa."
+>
+  <Container class="py-16 md:py-20 max-w-2xl prose">
+    <h1 class="font-display text-3xl text-secondary">Política de Privacidade</h1>
+    <p class="mt-4 text-muted-foreground">
+      A {siteInfo.name} coleta apenas as informações necessárias para agendar e prestar os
+      serviços solicitados (nome, telefone e, quando aplicável, endereço), fornecidas
+      diretamente por você via WhatsApp. Não compartilhamos seus dados com terceiros para fins
+      de marketing.
+    </p>
+    <p class="mt-4 text-muted-foreground">
+      Para dúvidas ou solicitações sobre seus dados, entre em contato pelo WhatsApp{" "}
+      {siteInfo.whatsappDisplay}.
+    </p>
+    <p class="mt-4 text-sm text-muted-foreground">
+      [Conteúdo placeholder — revisar com o cliente antes da publicação final.]
+    </p>
+  </Container>
+</BaseLayout>

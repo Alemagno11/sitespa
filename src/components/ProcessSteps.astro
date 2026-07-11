@@ -1,0 +1,32 @@
+---
+const steps = [
+  {
+    title: "Agende pelo WhatsApp",
+    description: "Envie fotos do seu tênis e escolha o serviço ideal, sem sair de casa.",
+  },
+  {
+    title: "Combine a entrega",
+    description: "Traga até a loja em Mogi das Cruzes ou combine a retirada com a gente.",
+  },
+  {
+    title: "Higienização especializada",
+    description: "Produtos e processos específicos por tipo de material e nível de sujeira.",
+  },
+  {
+    title: "Retire renovado",
+    description: "Receba seu tênis pronto no prazo combinado — inclusive em modo Express.",
+  },
+];
+---
+
+<ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+  {
+    steps.map((step, i) => (
+      <li class="relative rounded-2xl border border-border bg-card p-6">
+        <span class="font-display text-4xl text-primary">{String(i + 1).padStart(2, "0")}</span>
+        <h3 class="mt-3 font-semibold text-card-foreground">{step.title}</h3>
+        <p class="mt-1 text-sm text-muted-foreground">{step.description}</p>
+      </li>
+    ))
+  }
+</ol>

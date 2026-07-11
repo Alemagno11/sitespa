@@ -1,0 +1,85 @@
+---
+import Container from "./Container.astro";
+import Logo from "../Logo.astro";
+import CTAButton from "../CTAButton.astro";
+import { ctaMessages } from "../../data/site";
+
+const navLinks = [
+  { href: "#servicos", label: "Serviços" },
+  { href: "#vitrine", label: "Vitrine" },
+  { href: "#como-funciona", label: "Como funciona" },
+  { href: "#contato", label: "Contato" },
+];
+---
+
+<header id="top" class="sticky top-0 z-40 bg-background/90 backdrop-blur border-b border-border">
+  <Container class="flex items-center justify-between py-3">
+    <Logo />
+
+    <nav class="hidden md:flex items-center gap-6" aria-label="Navegação principal">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-medium text-foreground/80 hover:text-secondary transition-colors"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="hidden md:block">
+      <CTAButton message={ctaMessages.header} label="Agendar agora" size="md" />
+    </div>
+
+    <button
+      id="menu-toggle"
+      type="button"
+      class="md:hidden inline-flex items-center justify-center rounded-md p-2 text-foreground"
+      aria-label="Abrir menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </Container>
+
+  <nav id="mobile-menu" class="hidden md:hidden border-t border-border bg-background" aria-label="Navegação móvel">
+    <Container class="flex flex-col gap-1 py-3">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="rounded-md px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-muted"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <div class="pt-2">
+        <CTAButton message={ctaMessages.header} label="Agendar agora" size="md" class="w-full" />
+      </div>
+    </Container>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+
+  toggle?.addEventListener("click", () => {
+    const isHidden = menu?.classList.contains("hidden");
+    menu?.classList.toggle("hidden");
+    toggle.setAttribute("aria-expanded", String(isHidden));
+  });
+
+  menu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menu.classList.add("hidden");
+      toggle?.setAttribute("aria-expanded", "false");
+    });
+  });
+</script>
